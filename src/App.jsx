@@ -1,41 +1,29 @@
-import React, { useState } from "react";
+import React  from "react";
 import { Route, Routes } from "react-router-dom";
 
-// IMPORTED ROUTES
-// --------------------------------------
-// LOGIN --  AUTH ROUTE
-import { Login } from "./pages/auth/Login";
-// ---------------------------------------
+// imported css links
+import "./app.css"
+import "./pages/UI_component/Spinner.css"
 
-// OTHER ROUTES
-import { Userdashboard } from "./pages/otherPages/Userdashboard";
-import { Navigation } from "./pages/nav/navigation";
-import { Profile } from "./pages/otherPages/Profile";
-// --------------------------------------
+// end of imported css links
 
-// css Links
-import "./app.css";
-import "./pages/auth/auth.css";
-import "./pages/otherPages/userdashboard.css";
-import "./pages/nav/navigation.css";
-import "./pages/uiComponent/loader_style/Loader.css";
 
-// --------------------------
+// imported pages liks
+import { Notification } from "./pages/private_pages/Notification";
+import { ViewNotification } from "./pages/private_pages/View_notification";
+import { Landpage } from "./pages/free_pages/Landpage";
 
-export const App = (nav) => {
 
-  const handleNav = window.location.pathname !== "/auth-login"
- 
+// end of imported pages links 
+
+
+export const App = () => {
   return (
     <>
-    
-   {
-     handleNav && <Navigation/>
-   }
       <Routes>
-        <Route path="/auth-login" index="/" element={<Login />} />
-        <Route path="/user-profile" element={<Profile />} />
-        <Route path="/user-dashboard" element={<Userdashboard />} />
+        <Route path="/landpage" element={<Landpage/>} />
+        <Route path="/notification" element={<Notification/>} />
+        <Route path="/notification/:id" element = {<ViewNotification/>}/>
       </Routes>
     </>
   );
